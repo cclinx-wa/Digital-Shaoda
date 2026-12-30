@@ -1,0 +1,55 @@
+<!doctype html>
+<!-- Copyright (C) 2026 caoln <cln001x@163.com> | SPDX-License-Identifier: GPL-3.0-only | Digital Shaoda | caoln | cln001x@163.com | a8f18fff2be07b38 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>数字绍大 · 开源预览版</title><meta name="author" content="caoln · cln001x@163.com"><meta name="referrer" content="no-referrer"><link rel="icon" type="image/x-icon" href="./assets/campus.ico">
+<style>
+html,body{margin:0;overflow:hidden;background:#122123;overscroll-behavior:none}body>canvas{display:block;touch-action:none;-webkit-touch-callout:none}
+#load{--side:max(6vw,env(safe-area-inset-left));position:fixed;inset:0;z-index:99;overflow:hidden;isolation:isolate;color:#fff8eb;background:#1a2829;transition:opacity .55s;font:14px "Microsoft YaHei UI","Noto Sans CJK SC",sans-serif}
+#load::before,#load::after{content:"";position:absolute;inset:0;z-index:-1}
+#load::before{background:url(./assets/wan.jpeg) 60% center/cover;animation:shore 34s ease-out both}
+#load::after{background:linear-gradient(90deg,#0c181aca,rgba(14,26,30,.49) 28%,transparent 65%),linear-gradient(0deg,#0b1419cc,transparent 30%)}
+@keyframes shore{from{transform:scale(1.045);transform-origin:68% 51%}to{transform:none}}
+#load header{position:absolute;left:var(--side);top:45%;transform:translateY(-50%);text-shadow:0 2px 12px #10171ab0}
+#load h1{display:flex;align-items:center;margin:0 0 .21em -.035em;font:normal clamp(48px,5vw,94px)/1.15 KaiTi,STKaiti,'Kaiti SC','Songti SC','Noto Serif CJK SC',serif;letter-spacing:.09em}
+#load small{display:block;font:normal clamp(12px,1.06vw,18px)/1.55 Georgia,'Times New Roman',serif;letter-spacing:.21em;text-transform:uppercase;margin-left:.19em;color:#f8ebd6}
+#load em{background:#a53d30f2;border:1px solid #e6b392;padding:.23em .19em .19em;writing-mode:vertical-rl;font:normal .24em/1.06 KaiTi,STKaiti,serif;letter-spacing:.125em;border-radius:2px;box-shadow:0 1px 6px #22121042;text-shadow:none}
+#load footer{position:absolute;left:var(--side);right:max(6vw,env(safe-area-inset-right));bottom:max(7vh,calc(env(safe-area-inset-bottom) + 25px));display:flex;align-items:flex-end;justify-content:space-between;gap:4vw;font-size:13px;letter-spacing:.12em}
+#load section{width:min(350px,45vw)}
+#load i{height:2px;display:block;background:#fff5df40;margin-top:13px}
+#load b{display:block;background:#f8e1ac;height:100%;width:2%;transition:width .55s ease-out}
+#load span{line-height:1.65;overflow-wrap:anywhere}#load aside{font-size:12px;letter-spacing:.21em;color:#f0e7d8}
+#load.failed header{top:25%}#load.failed i,#load.failed aside{display:none}
+#load.failed section{width:min(640px,100%);padding:16px;background:#142024de;max-height:38vh;overflow:auto}
+#load button{display:block;background:#f9efdc;padding:9px 22px;border:0;color:#15241e;cursor:pointer;margin:12px 0 0;font:inherit}
+@media(max-aspect-ratio:1/1){
+ #load::before{background-position:69% center}
+ #load::after{background:linear-gradient(#141d23b8,transparent 40%,transparent 68%,#121c21e0)}
+ #load header{top:17%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;text-align:center}
+ #load h1{font-size:clamp(45px,11.5vw,78px)}#load small{font-size:clamp(11px,2.3vw,17px)}
+ #load aside{display:none}#load section{width:100%}
+}
+@media(prefers-reduced-motion:reduce){#load::before{animation:none}#load,#load b{transition:none}}
+</style><link rel="stylesheet" href="./ui.css"><link rel="stylesheet" href="./explore.css"><link rel="stylesheet" href="./aircraft.css"><link rel="stylesheet" href="./players.css"><link rel="stylesheet" href="./interaction.css"></head>
+<body><div id="load">
+<header><h1>数字绍大<em>漫游</em></h1><small>Shaoxing University　·　caoln</small></header>
+<footer><section><span role="status" aria-live="polite">读取校园地图</span><i><b></b></i></section><aside>河西　树人湖畔　 /　 开源预览版</aside></footer>
+</div>
+<script id="campus-entry" type="module" src="./main.js"></script>
+<script>
+(()=>{
+ const mask=document.querySelector('#load')
+ function failed(cause){
+  if(!mask.isConnected||mask.className)return
+  mask.className='failed'
+  const detail=String(cause?.message||cause||'')
+  const tip=/webgl|context lost/i.test(detail)?'无法初始化三维画面，请使用开启硬件加速的浏览器。':'未能载入校园，请重新打开。'
+  mask.querySelector('span').textContent=tip
+  const b=document.createElement('button');b.textContent='重新加载'
+  b.onclick=()=>location.reload();mask.querySelector('section').append(b)
+  console.error('Campus start',cause)
+ }
+ window.addEventListener('error',e=>{if(e.message)failed(e.error||e.message)})
+ window.addEventListener('unhandledrejection',e=>failed(e.reason))
+ document.querySelector('#campus-entry').onerror=()=>failed('入口文件未加载')
+})()
+</script></body></html>

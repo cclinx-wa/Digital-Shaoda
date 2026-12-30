@@ -1,0 +1,23 @@
+# Digital Shaoda | caoln | cln001x@163.com
+* -text
+*.js linguist-language=JavaScript
+vendor/** linguist-vendored
+three.*.js linguist-vendored
+GLTF*.js linguist-vendored
+RGBELoader.js linguist-vendored
+Water.js linguist-vendored
+BufferGeometryUtils.js linguist-vendored
+assets/** linguist-generated
+*.glb binary
+*.ktx2 binary
+*.z binary
+*.ogg binary
+*.wasm binary
+*.dds binary
+*.mp4 binary
+*.hdr binary
+*.webp binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.ico binary
